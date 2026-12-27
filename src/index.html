@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathpad</title>
+<!--
+  Mathpad — a math scratchpad.
+
+  Included third-party components:
+  - MathQuill (Desmos fork), Copyright Han, Jeanine, and Mary; Mozilla Public
+    License, v. 2.0 (http://mozilla.org/MPL/2.0/). Source is in
+    vendor/mathquill/src.
+  - Symbola font by George Douros, as distributed with MathQuill.
+  - Nerdamer 2.1.0 (symbolic math), Copyright Nerdamer contributors, Apache
+    License 2.0 (see vendor/nerdamer/LICENSE.md). Includes decimal.js v10.6.0,
+    Copyright (c) 2025 Michael Mclaughlin, MIT Licence.
+-->
+<style id="mathquill-css">
+/*__MATHQUILL_CSS__*/
+</style>
+<style id="app-css">
+/*__APP_CSS__*/
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">∑</span>
+      <h1>Mathpad</h1>
+    </div>
+    <span class="hint" id="hint" aria-live="polite"></span>
+    <div class="topbar-actions">
+      <button id="import-btn" class="tool-btn" type="button">Import</button>
+      <button id="export-btn" class="tool-btn" type="button">Export</button>
+      <button id="clear-btn" class="tool-btn danger" type="button">Clear all</button>
+    </div>
+  </div>
+</header>
+<div id="app">
+  <div class="sheet">
+    <section id="empty-state" class="empty-state" hidden aria-label="Start your scratchpad">
+      <div class="empty-text">
+        <p class="empty-kicker">Fresh page</p>
+        <p class="empty-copy">Type a formula below. Turn any line into LaTeX, a note, or standard math with the shortcuts at the bottom.</p>
+      </div>
+      <button id="empty-cta" class="cta-button" type="button">Start writing</button>
+    </section>
+    <main id="list" class="list" aria-label="Expression list"></main>
+  </div>
+  <div id="menu" class="menu" role="menu" hidden></div>
+</div>
+<footer class="tipbar" aria-label="Tip">
+  <span class="tip-label">Tip</span>
+  <span><kbd>Ctrl</kbd>+<kbd>L</kbd> LaTeX · <kbd>Ctrl</kbd>+<kbd>M</kbd> note · <kbd>Ctrl</kbd>+<kbd>S</kbd> standard · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> duplicate · more in <kbd>⋯</kbd></span>
+</footer>
+<div id="io-overlay" class="io-overlay" hidden>
+  <div class="io-dialog" role="dialog" aria-modal="true" aria-labelledby="io-title">
+    <div class="io-head">
+      <h2 id="io-title">Export</h2>
+      <button id="io-close" class="io-close" type="button" aria-label="Close">×</button>
+    </div>
+    <p id="io-help" class="io-help"></p>
+    <textarea id="io-text" class="io-text" spellcheck="false" aria-label="Export or import text"></textarea>
+    <div id="io-actions" class="io-actions"></div>
+    <input id="io-file" type="file" accept=".json,.tex,.txt,application/json,text/plain" hidden>
+  </div>
+</div>
+<script id="mathquill-js">
+/*__MATHQUILL_JS__*/
+</script>
+<script id="nerdamer-js">
+/*__NERDAMER_JS__*/
+</script>
+<script id="complex-js">
+/*__COMPLEX_JS__*/
+</script>
+<script id="math-js">
+/*__MATH_JS__*/
+</script>
+<script id="graph-js">
+/*__GRAPH_JS__*/
+</script>
+<script id="app-js">
+/*__APP_JS__*/
+</script>
+</body>
+</html>
