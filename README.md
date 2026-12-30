@@ -137,6 +137,11 @@ functions, integrals and series that have no closed form.
   `\polygamma` with an optional subscript order (`\psi_2(x)`), `\Li` /
   `\Li_s(x)` (dilogarithm / polylogarithm), `\Cl` / `\Cl_s(x)` (Clausen), and
   `\primepi(x)` (prime counting). `\Pi(x)` is `gamma(x + 1)`.
+- Other function names can be written upright with `\special` (or `\op`):
+  type `\special`, press Space, type the name, then press Right arrow. For
+  example, `\special` Space `erf` Right `(x)` writes **erf(x)**. It exports as
+  `\mathrm{erf}(x)`. This only gives the name a function style; Evaluate can
+  compute it only if Mathpad knows the function.
 - Definite and indefinite integrals: `\int_0^1 x^2`, `\int_0^\infty e^{-x}`,
   `\int x^2`. Exact antiderivatives are tried first; numeric integration is the
   fallback.
@@ -180,6 +185,7 @@ Enter or Tab).
 | `\pi` | π (the constant, upright) |
 | `\Pi` | Π (the Pi function, Π(x) = x!) |
 | `\primepi` | π (the prime-counting function, bold italic) |
+| `\special` or `\op` | starts an upright function name: type `\special`, then Space, then the name (for example `MeijerG`), then Right arrow. Exports as `\mathrm{...}` |
 | `\in`, `\notin` | ∈, ∉ |
 | `\N`, `\Z`, `\Q`, `\R`, `\C` | ℕ, ℤ, ℚ, ℝ, ℂ |
 | `\varepsilon`, `\epsilon` | ε (dual unit when evaluated) |

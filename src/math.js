@@ -512,9 +512,17 @@
                 var word = latex.slice(i + 1, end2).trim();
                 i = end2 + 1;
                 if (name === 'mathrm' || name === 'textnormal') {
-                  if (/^[a-zA-Z]+$/.test(word)) tokens.push({ t: 'func', v: word });
-                  else if (/^[a-zA-Z]+$/.test(word)) tokens.push({ t: 'letter', v: word });
-                  else tokens.push({ t: 'num', v: '0' });
+                  if (/^[a-zA-Z]+$/.test(word)) {
+                    tokens.push({ t: 'func', v: word });
+                  } else {
+                    // MathQuill exports known names as \mathrm{\operatorname{erf}}.
+                    var innerTokens = tokenize(word);
+                    if (innerTokens.length === 1 && innerTokens[0].t === 'func') {
+                      tokens.push(innerTokens[0]);
+                    } else {
+                      tokens.push({ t: 'num', v: '0' });
+                    }
+                  }
                 } else {
                   tokens.push({ t: 'num', v: '0' });
                 }

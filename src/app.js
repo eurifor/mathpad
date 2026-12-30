@@ -69,7 +69,10 @@
    * give ψ.
    */
   var COMMAND_ALIASES = [
-    'polygamma=psi'
+    'polygamma=psi',
+    // Upright function names for special functions: \\special + Space, then the name.
+    'special=mathrm',
+    'op=mathrm'
   ];
 
   COMMAND_ALIASES.forEach(function (entry) {

@@ -200,7 +200,7 @@ subscript, brackets, sqrt, sum/integral limits); **S** = a selection exists.
 | N1 | Type special functions by backslash command: `\zeta`, `\Gamma`, `\beta`, `\Beta`, `\digamma`, `\polygamma`, `\Li`, `\Cl`, `\pi`, `\Pi`, `\primepi`. | done (stage 2), see section 9 |
 | N2 | Distinct input for lookalikes: `\Beta` vs `\beta`; `\pi` vs `\Pi` vs `\primepi`. | done (stage 2), see section 9 |
 | N3 | `f^3(x)`, infinite sums/products/integrals, `a \in \R`, `n \in \N`. | done (stage 2), see section 9 |
-| N4 | Easy way to add more command aliases (one list at the top of the app). | done (stage 2): `COMMAND_ALIASES` in `src/app.js` (`'polygamma=psi'`) |
+| N4 | Easy way to add more command aliases (one list at the top of the app). | done (stage 2): `COMMAND_ALIASES` in `src/app.js` (`'polygamma=psi'`), plus `\special` / `\op` for arbitrary upright function names |
 | N5 | LaTeX paste/copy per line and whole page; unsupported LaTeX kept intact as raw text. | planned (stage 3) |
 | N6 | Export and import (LaTeX with `\newline` and JSON; paste, copy, download, or file). | done (stage 2++++), see section 13 |
 | N7 | License notices in the delivered HTML. | done at build time; final review in stage 3 |
